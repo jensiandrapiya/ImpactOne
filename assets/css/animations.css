@@ -1,0 +1,411 @@
+/**
+ * ImpactOne — Shared scroll & UI animations
+ */
+
+/* Scroll-reveal base states */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+        opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+.animate-on-scroll.animate-fade {
+    transform: none;
+}
+
+.animate-on-scroll.animate-left {
+    transform: translateX(-36px);
+}
+
+.animate-on-scroll.animate-right {
+    transform: translateX(36px);
+}
+
+.animate-on-scroll.animate-scale {
+    transform: scale(0.92);
+}
+
+.animate-on-scroll.is-visible {
+    opacity: 1;
+    transform: translate(0) scale(1);
+}
+
+/* Stagger delays */
+.animate-delay-1 { transition-delay: 0.1s; }
+.animate-delay-2 { transition-delay: 0.2s; }
+.animate-delay-3 { transition-delay: 0.3s; }
+.animate-delay-4 { transition-delay: 0.4s; }
+.animate-delay-5 { transition-delay: 0.5s; }
+
+/* Hero entrance (plays on load) */
+.animate-hero {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: heroEnter 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-hero-delay-1 { animation-delay: 0.15s; }
+.animate-hero-delay-2 { animation-delay: 0.3s; }
+.animate-hero-delay-3 { animation-delay: 0.45s; }
+.animate-hero-delay-4 { animation-delay: 0.6s; }
+
+@keyframes heroEnter {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Floating decorative blobs */
+@keyframes blobPulse {
+    0%, 100% { transform: scale(1); opacity: 0.85; }
+    50% { transform: scale(1.08); opacity: 1; }
+}
+
+.animate-blob {
+    animation: blobPulse 8s ease-in-out infinite;
+}
+
+.animate-blob-delay {
+    animation-delay: 3s;
+}
+
+/* Charity-style moving highlight strip used across public pages */
+.impact-marquee { position: relative; overflow: hidden; background: linear-gradient(90deg, #2F1F17, #4E3629 52%, #B97A57); color: #fff; white-space: nowrap; }
+.impact-marquee__track { display: inline-flex; align-items: center; min-width: max-content; animation: marqueeMove 28s linear infinite; }
+.impact-marquee span { display: inline-flex; align-items: center; gap: .75rem; padding: .7rem 2rem; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.impact-marquee i { color: #BC5434; font-size: .85rem; }
+@keyframes marqueeMove { to { transform: translateX(-50%); } }
+
+/* Navbar brand subtle bounce on load */
+@keyframes brandPop {
+    0% { transform: scale(0.9); opacity: 0; }
+    70% { transform: scale(1.03); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.navbar-custom .navbar-brand {
+    animation: brandPop 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Button hover ripple feel */
+.btn-brand-success,
+.btn-brand-orange,
+.btn-brand-outline-navy,
+.btn-brand-navy,
+.btn-outline-navy {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Section title underline grow */
+.animate-title-line {
+    position: relative;
+    display: inline-block;
+}
+
+.animate-title-line::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    width: 0;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #B97A57, #BC5434);
+    transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1), left 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-title-line.is-visible::after {
+    width: 48px;
+    left: calc(50% - 24px);
+}
+
+/* Counter stat highlight */
+.stat-card.is-visible .stat-icon-wrapper {
+    animation: iconBounce 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+@keyframes iconBounce {
+    0% { transform: scale(0.6); opacity: 0; }
+    60% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* CTA banner glow */
+@keyframes ctaGlow {
+    0%, 100% { box-shadow: 0 20px 40px rgba(78, 54, 41, 0.25); }
+    50% { box-shadow: 0 24px 50px rgba(185, 122, 87, 0.2); }
+}
+
+.cta-banner.is-visible {
+    animation: ctaGlow 4s ease-in-out infinite;
+}
+
+/* Progress bar fill animation on reveal */
+.animate-progress .progress-bar {
+    width: 0 !important;
+    transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-progress.is-visible .progress-bar {
+    width: var(--progress-width, 0%) !important;
+}
+
+/* A compact icon follows the fill from left to right. */
+.animate-progress {
+    position: relative;
+    overflow: visible !important;
+}
+
+.animate-progress .progress-bar {
+    overflow: hidden;
+}
+
+.animate-progress .progress-marker {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #FFFDF9;
+    border-radius: 50%;
+    color: #FFFDF9;
+    background: var(--marker-color, #B97A57);
+    box-shadow: 0 3px 8px rgba(5, 14, 10, 0.32);
+    font-size: 0.58rem;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0.6);
+}
+
+.animate-progress.is-visible .progress-marker {
+    animation: progressMarkerSlide 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes progressMarkerSlide {
+    0% { left: 0; opacity: 0; transform: translate(-50%, -50%) scale(0.6); }
+    18% { opacity: 1; }
+    100% { left: var(--progress-width, 0%); opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Hover elevation lift transition utility */
+.hover-lift {
+    transition: transform 0.3s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.3s cubic-bezier(0.165, 0.84, 0.44, 1) !important;
+}
+
+.hover-lift:hover {
+    transform: translateY(-6px) scale(1.015);
+    box-shadow: 0 20px 30px rgba(78, 54, 41, 0.1) !important;
+}
+
+/* Homepage hero: layered text and image motion */
+.hero-title-reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    animation: heroTitleReveal 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.14s forwards;
+}
+
+@keyframes heroTitleReveal {
+    from {
+        opacity: 0;
+        transform: translateY(26px);
+        letter-spacing: 0.03em;
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        letter-spacing: -0.5px;
+    }
+}
+
+.hero-image-float {
+    animation: heroImageFloat 6s ease-in-out 0.8s infinite;
+}
+
+/* Interior pages: a consistent editorial entrance and image treatment */
+.page-intro h1 {
+    background: linear-gradient(100deg, #4E3629 15%, #B97A57 50%, #4E3629 85%);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+    animation: titleShimmer 5s linear infinite;
+}
+
+.page-intro-light h1 {
+    background: none;
+    -webkit-background-clip: initial;
+    background-clip: initial;
+    color: inherit !important;
+}
+
+.page-intro-dark { position: relative; overflow: hidden; padding: 3rem 1.5rem; border-radius: 1.75rem; color: #fff; background: radial-gradient(circle at 12% 15%, rgba(185, 122, 87,.36), transparent 30%), radial-gradient(circle at 88% 90%, rgba(188, 84, 52,.25), transparent 32%), linear-gradient(125deg, #2F1F17, #4E3629 55%, #B97A57); box-shadow: 0 24px 55px rgba(78, 54, 41,.2); }
+.page-intro-dark h1 { background: none; -webkit-background-clip: initial; background-clip: initial; color: #fff !important; }
+.page-intro-dark p { color: rgba(255,255,255,.82) !important; }
+
+.impact-dark-hero { color: #fff; background: radial-gradient(circle at 18% 24%, rgba(185, 122, 87,.32), transparent 27%), radial-gradient(circle at 82% 70%, rgba(188, 84, 52,.2), transparent 30%), linear-gradient(135deg, #2F1F17, #4E3629 52%, #B97A57) !important; }
+.impact-dark-hero .badge { color: #fff; background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.24); }
+.impact-dark-hero h1, .impact-dark-hero p { color: #fff !important; }
+
+@keyframes titleShimmer {
+    to { background-position: 220% center; }
+}
+
+.motion-card {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.motion-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 20px 34px rgba(78, 54, 41, 0.12) !important;
+}
+
+.motion-image {
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+}
+
+.motion-card:hover .motion-image {
+    transform: scale(1.075);
+    filter: saturate(1.08) contrast(1.02);
+}
+
+.auth-card-reveal {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+    animation: authCardEnter 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+}
+
+.auth-title-reveal {
+    animation: authTitlePulse 3s ease-in-out 0.8s infinite;
+}
+
+@keyframes authCardEnter {
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes authTitlePulse {
+    0%, 100% { text-shadow: 0 0 0 rgba(185, 122, 87, 0); }
+    50% { text-shadow: 0 5px 18px rgba(185, 122, 87, 0.18); }
+}
+
+@keyframes heroImageFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(1deg); }
+}
+
+/* Pointer ripple for primary actions */
+.btn-brand-success,
+.btn-brand-orange,
+.btn-brand-outline-navy,
+.btn-brand-navy,
+.btn-outline-navy {
+    isolation: isolate;
+}
+
+.btn-brand-success::after, .btn-brand-orange::after, .btn-brand-outline-navy::after, .btn-brand-navy::after, .btn-outline-navy::after { content: ''; position: absolute; inset: 0 auto 0 -130%; width: 70%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.34), transparent); transform: skewX(-22deg); transition: left .6s ease; pointer-events: none; }
+.btn-brand-success:hover::after, .btn-brand-orange:hover::after, .btn-brand-outline-navy:hover::after, .btn-brand-navy:hover::after, .btn-outline-navy:hover::after { left: 140%; }
+
+.button-ripple {
+    position: absolute;
+    z-index: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    background: rgba(255, 255, 255, 0.42);
+    transform: translate(-50%, -50%) scale(0);
+    animation: buttonRipple 0.65s ease-out forwards;
+}
+
+/* Shared 3D depth layer.  Applied by animations.js to cards across public
+   pages and dashboards; the effect remains decorative and never shifts layout. */
+.three-d-card {
+    position: relative;
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: transform 180ms ease-out, box-shadow 240ms ease, filter 240ms ease !important;
+}
+
+.three-d-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(circle at var(--three-d-x, 50%) var(--three-d-y, 50%), rgba(255, 255, 255, 0.55), transparent 42%);
+    transition: opacity 220ms ease;
+}
+
+.three-d-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.three-d-card.is-tilting {
+    box-shadow: 0 24px 44px rgba(78, 54, 41, 0.18) !important;
+    filter: saturate(1.035);
+}
+
+.three-d-card.is-tilting::before {
+    opacity: 1;
+}
+
+@keyframes buttonRipple {
+    to {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0;
+    }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .animate-on-scroll,
+    .animate-hero,
+    .animate-blob,
+    .navbar-custom .navbar-brand,
+    .cta-banner.is-visible {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .animate-progress .progress-bar {
+        width: var(--progress-width, 0%) !important;
+        transition: none !important;
+    }
+
+    .animate-progress .progress-marker {
+        animation: none !important;
+        left: var(--progress-width, 0%);
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+
+    .hero-title-reveal,
+    .hero-image-float,
+    .button-ripple,
+    .page-intro h1,
+    .auth-card-reveal,
+    .auth-title-reveal {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .impact-marquee__track {
+        animation: none !important;
+    }
+
+    .three-d-card {
+        transition: none !important;
+        transform: none !important;
+    }
+}
